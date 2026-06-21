@@ -425,7 +425,8 @@
                     consulta = consulta.where("f", ">=", m+"-01").where("f", "<=", m+"-31");
                 }
 
-                consulta.get().then(snap => {
+                // CAMBIO 1: Reemplazo de .get().then() por .onSnapshot() para actualización en tiempo real
+                consulta.onSnapshot(snap => {
                     lista.innerHTML = "";
                     let vT = 0, cT = 0;
                     if (snap.empty) {
@@ -485,7 +486,8 @@
                 resto.innerHTML = "";
                 casaBox.style.display = "none";
 
-                dbTaxis.collection("comisiones_taxis").where("f", ">=", mesRanking + "-01").where("f", "<=", mesRanking + "-31").get().then(snap => {
+                // CAMBIO 2: Reemplazo de .get().then() por .onSnapshot() en el ranking mensual de taxis
+                dbTaxis.collection("comisiones_taxis").where("f", ">=", mesRanking + "-01").where("f", "<=", mesRanking + "-31").onSnapshot(snap => {
                     podium.innerHTML = "";
                     if (snap.empty) {
                         podium.innerHTML = '<div style="text-align:center; color:#666; padding:20px;">Sin datos este mes.</div>';
